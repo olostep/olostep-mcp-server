@@ -515,7 +515,7 @@ Scrape up to 100k URLs in one batch. Perfect for large-scale data extraction. Ne
 
 ### 5. Create Crawl (`create_crawl`)
 
-Start an **async** crawl that autonomously discovers and scrapes entire websites by following links. Returns a `crawl_id` — the crawl runs in the background and does **not** return content in this response. You must then call `get_crawl_results` with the `crawl_id` to poll status and retrieve the scraped pages (same two-step pattern as `batch_scrape_urls` + `get_batch_results`).
+Start a crawl that autonomously discovers and scrapes entire websites by following links. It waits up to `wait_for_completion_seconds` (default 45) and returns the pages if the crawl finishes in that time. Otherwise it returns a `crawl_id`: call `get_crawl_results` with it to poll status and retrieve the scraped pages (same two-step pattern as `batch_scrape_urls` + `get_batch_results`).
 
 ```json
 {
@@ -525,10 +525,23 @@ Start an **async** crawl that autonomously discovers and scrapes entire websites
     "max_pages": 25,
     "output_format": "markdown",
     "country": "US",
-    "parser": "@olostep/doc-parser"
+    "parser": "@olostep/doc-parser",
+    "include_url_patterns": ["/docs/**"],
+    "exclude_url_patterns": ["/docs/archive/**"]
   }
 }
 ```
+
+#### Parameters:
+
+- `url` (or `start_url`): Starting URL for the crawl (required)
+- `max_pages`: Maximum number of pages to crawl (default: `10`)
+- `output_format`: `markdown`, `html`, `json` or `text` (default: `markdown`)
+- `country`: Optional country code for location-specific crawling
+- `parser`: Optional parser ID for specialized content extraction
+- `include_url_patterns`: Optional glob patterns for the URL paths to crawl, e.g. `["/blog/**"]` (sent to the API as `include_urls`)
+- `exclude_url_patterns`: Optional glob patterns for URL paths to skip, e.g. `["/admin/**"]` (sent to the API as `exclude_urls`; exclusions win over inclusions)
+- `wait_for_completion_seconds`: Seconds to wait for the crawl to finish and return its pages in this call, 0 to 300 (default: `45`). `0` returns the `crawl_id` right away.
 
 #### Response includes:
 

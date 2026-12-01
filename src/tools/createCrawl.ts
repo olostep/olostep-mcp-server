@@ -36,6 +36,14 @@ export const createCrawl = {
 			.describe('Format for scraped content. Default: "markdown".'),
 		country: z.string().optional().describe("Optional country code for location-specific crawling."),
 		parser: z.string().optional().describe("Optional parser ID for specialized content extraction."),
+		include_url_patterns: z
+			.array(z.string())
+			.optional()
+			.describe('Optional glob patterns to include (e.g., "/blog/**").'),
+		exclude_url_patterns: z
+			.array(z.string())
+			.optional()
+			.describe('Optional glob patterns to exclude (e.g., "/admin/**").'),
 		wait_for_completion_seconds: z
 			.number()
 			.int()
@@ -52,6 +60,8 @@ export const createCrawl = {
 			output_format,
 			country,
 			parser,
+			include_url_patterns,
+			exclude_url_patterns,
 			wait_for_completion_seconds,
 		}: {
 			url?: string;
@@ -60,6 +70,8 @@ export const createCrawl = {
 			output_format: "markdown" | "html" | "json" | "text";
 			country?: string;
 			parser?: string;
+			include_url_patterns?: string[];
+			exclude_url_patterns?: string[];
 			wait_for_completion_seconds?: number;
 		},
 		apiKey: string,
@@ -84,6 +96,9 @@ export const createCrawl = {
 			if (country) payload.country = country;
 			if (orbitKey) payload.force_connection_id = orbitKey;
 			if (parser) payload.parser_extract = { parser_id: parser };
+			// REST /v1/crawls filters on include_urls / exclude_urls, so map the tool input names to those keys.
+			if (include_url_patterns?.length) payload.include_urls = include_url_patterns;
+			if (exclude_url_patterns?.length) payload.exclude_urls = exclude_url_patterns;
 
 			const response = await fetch(OLOSTEP_CRAWL_API_URL, {
 				method: "POST",

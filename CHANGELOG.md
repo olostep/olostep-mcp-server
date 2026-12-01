@@ -4,6 +4,9 @@ All notable changes to the Olostep MCP Server will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- `create_crawl` now takes `include_url_patterns` and `exclude_url_patterns` (glob patterns such as `/docs/**`), as the MCP server docs already said it did, and sends them to `/v1/crawls` as `include_urls` and `exclude_urls`, the way `create_map` does. Before, the tool had no such fields, so a crawl could not be scoped to a section of a site.
+
 ### Changed
 - JSON output (`json_content`) is never cut, since cut JSON is invalid. It is returned whole up to 100,000 characters, whatever `max_characters` is. Above that it is left out, and `json_content_omitted` gives the size, a `json_url` to the hosted JSON and a note to fetch it from there.
 
