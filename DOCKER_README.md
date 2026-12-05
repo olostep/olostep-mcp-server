@@ -53,7 +53,6 @@ Add an MCP server:
 ## 📦 Tags
 
 - `latest` - Latest stable release
-- `v1.0.9` - Current version
 
 ## 🔗 Links
 
