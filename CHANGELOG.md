@@ -4,8 +4,16 @@ All notable changes to the Olostep MCP Server will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.22] - 2026-12-05
+
 ### Changed
 - JSON output (`json_content`) is never cut, since cut JSON is invalid. It is returned whole up to 100,000 characters, whatever `max_characters` is. Above that it is left out, and `json_content_omitted` gives the size, a `json_url` to the hosted JSON and a note to fetch it from there.
+- README: Smithery removed (its MCP proxy shut down), Claude Code and Windsurf setup fixed, link to the MCP clients guide, and a note on Olostep's sign-in server at `use.olostep.com/mcp`.
+- Docker README: dropped the stale "v1.0.9 current version" tag line.
+- License in package.json is now MIT, matching the LICENSE file (it said ISC).
+
+### Added
+- `glama.json`, so the Glama listing can be claimed.
 
 ## [1.0.21] - 2026-11-11
 

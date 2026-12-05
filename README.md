@@ -2,13 +2,15 @@
 
 [Docker Hub](https://hub.docker.com/r/olostep/mcp-server)
 [npm version](https://www.npmjs.com/package/olostep-mcp)
-[License: ISC](https://opensource.org/licenses/ISC)
+[License: MIT](https://opensource.org/licenses/MIT)
 
 **Live web search, scraping and crawling API for AI. Get structured, LLM-ready data from any site. Scale to 1M requests with 10 parallel batches at low cost.**
 
 [Olostep](https://www.olostep.com) is web data infrastructure for AI agents and enterprise AI workflows. Its APIs provide live web search, scraping and crawling to extract, clean and structure data from the web. This is the official Olostep Model Context Protocol (MCP) server, which gives any MCP-compatible AI agent those capabilities.
 
 Use the hosted server at `https://mcp.olostep.com/mcp` (sign in with OAuth, or use an API key), or run it locally with an API key from the [Olostep website](https://olostep.com/auth).
+
+Olostep also hosts a second MCP server at `https://use.olostep.com/mcp`. You sign in with your Olostep account, and besides web tools it can check your credits and usage, list your jobs and manage monitors. It is not in this repo. See [MCP server docs](https://docs.olostep.com/integrations/mcp-server) for which one fits your client.
 
 ## Why Olostep
 

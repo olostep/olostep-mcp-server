@@ -8,13 +8,13 @@
     "url": "https://github.com/olostep/olostep-mcp-server",
     "source": "github"
   },
-  "version": "1.0.21",
+  "version": "1.0.22",
   "icon": "assets/logo.png",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "olostep-mcp",
-      "version": "1.0.21",
+      "version": "1.0.22",
       "transport": {
         "type": "stdio"
       }
