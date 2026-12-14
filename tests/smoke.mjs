@@ -281,14 +281,16 @@ async function main() {
   if (skipReal) {
     console.log("SKIP  scrape_website real call (no OLOSTEP_TEST_API_KEY or --no-real)");
   } else {
-    await check("scrape_website https://example.com returns 'Example Domain'", async () => {
+    await check("scrape_website https://example.com returns its page", async () => {
       const r = await transport.request("tools/call", {
         name: "scrape_website",
         arguments: { url_to_scrape: "https://example.com", output_format: "markdown" },
       });
       const text = r?.content?.[0]?.text || "";
-      if (!text.includes("Example Domain")) {
-        throw new Error(`response did not contain 'Example Domain'. First 200 chars: ${text.slice(0, 200)}`);
+      // example.com's body changed in late 2026: "Example Domain" is now only in <title>, so match
+      // its body text too ("This domain is for use in illustrative/documentation examples").
+      if (!/Example Domain|This domain is for use in/i.test(text)) {
+        throw new Error(`response is not example.com's page. First 200 chars: ${text.slice(0, 200)}`);
       }
     });
   }
