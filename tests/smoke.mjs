@@ -230,6 +230,15 @@ async function main() {
     }
   });
 
+  // ChatGPT's tool scan holds back a tool whose readOnlyHint is true while it starts a job.
+  await check("schema: job-starting tools are not read-only", () => {
+    for (const name of ["create_crawl", "batch_scrape_urls"]) {
+      const a = tools.find((x) => x.name === name)?.annotations || {};
+      if (a.readOnlyHint !== false) throw new Error(`${name} readOnlyHint = ${a.readOnlyHint}, expected false`);
+      if (a.destructiveHint !== false) throw new Error(`${name} destructiveHint = ${a.destructiveHint}, expected false`);
+    }
+  });
+
   await check("schema: wait_for_completion_seconds.maximum = 900", () => {
     const t = tools.find((x) => x.name === "batch_scrape_urls");
     const w = t?.inputSchema?.properties?.wait_for_completion_seconds;
