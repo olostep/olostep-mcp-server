@@ -130,6 +130,10 @@ async function main() {
     process.exit(1);
   }
 
+  // example.com's body changed in late 2026: "Example Domain" is now only in <title>, so match
+  // its body text too ("This domain is for use in illustrative/documentation examples").
+  const isExamplePage = (text) => /Example Domain|This domain is for use in/i.test(String(text));
+
   // 2. scrape_website — markdown
   try {
     const r = await call(client, "scrape_website", {
@@ -138,7 +142,7 @@ async function main() {
     });
     const data = parseToolText(r);
     const md = data.markdown_content ?? data.result?.markdown_content ?? "";
-    log(!r.isError && md.includes("Example Domain") ? "PASS" : "FAIL", "scrape_website_markdown");
+    log(!r.isError && isExamplePage(md) ? "PASS" : "FAIL", "scrape_website_markdown");
   } catch (e) {
     log("FAIL", "scrape_website_markdown", e.message);
   }
@@ -164,7 +168,7 @@ async function main() {
     });
     const data = parseToolText(r);
     const md = data.markdown_content ?? data.result?.markdown_content ?? data._raw ?? "";
-    log(!r.isError && String(md).includes("Example") ? "PASS" : "FAIL", "get_webpage_content");
+    log(!r.isError && isExamplePage(md) ? "PASS" : "FAIL", "get_webpage_content");
   } catch (e) {
     log("FAIL", "get_webpage_content", e.message);
   }
@@ -368,7 +372,7 @@ async function main() {
     });
     const data = parseToolText(r);
     const md = data.markdown_content ?? data.result?.markdown_content ?? "";
-    const ok = !r.isError && (String(md).includes("Example") || data.page_metadata?.status_code === 200);
+    const ok = !r.isError && (isExamplePage(md) || data.page_metadata?.status_code === 200);
     log(ok ? "PASS" : "FAIL", "scrape_website_country_us");
   } catch (e) {
     log("FAIL", "scrape_website_country_us", e.message);

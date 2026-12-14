@@ -145,13 +145,13 @@ const tools: AnyTool[] = [
 const HIDDEN_TOOLS = new Set(["get_webpage_content", "get_website_urls"]);
 
 // Safety hints, set explicitly for every tool (ChatGPT Apps rejects tools that
-// omit any). Every tool only reads public web pages: none changes or deletes the
-// user's data, so all are read-only and non-destructive, and all reach the open
-// web. create_crawl and batch_scrape_urls start a new job (and spend credits)
-// on each call, so they are not idempotent.
+// omit any). No tool changes or deletes the user's data, so none is destructive,
+// and all reach the open web. create_crawl and batch_scrape_urls start a new job
+// that is kept on the account (and spend credits) on each call: OpenAI counts a
+// queued job as a side effect, so they are not read-only, and not idempotent.
 type Hints = { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean };
 const READS: Hints = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
-const STARTS_JOB: Hints = { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true };
+const STARTS_JOB: Hints = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true };
 const TOOL_HINTS: Record<string, Hints> = {
     answers: READS,
     search_web: READS,

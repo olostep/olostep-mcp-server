@@ -4,6 +4,9 @@ All notable changes to the Olostep MCP Server will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- `create_crawl` and `batch_scrape_urls` are now `readOnlyHint: false`. Each call starts a job that is kept on the account, and ChatGPT's daily tool scan flagged the read-only hint as not matching that side effect, so it held the updated definitions back. They stay non-destructive and not idempotent.
+
 ## [1.0.22] - 2026-12-05
 
 ### Changed
