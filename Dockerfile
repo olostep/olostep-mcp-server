@@ -4,11 +4,9 @@
 
 FROM node:20-alpine
 
-# Patch OpenSSL for CVE-2026-34182 (requires >= 3.5.7-r0)
-RUN apk update && apk upgrade --no-cache openssl libcrypto3 libssl3
-
-# Patch zlib (CVE-2026-85091, CVE-2026-4738) and musl/musl-utils (CVE-2026-107891)
-RUN apk add --no-cache --upgrade zlib musl musl-utils
+# Upgrade all Alpine packages so OS security fixes (openssl, zlib, musl, busybox, ...)
+# are applied even when the base image lags behind. Includes CVE-2026-140044 (busybox).
+RUN apk upgrade --no-cache
 
 LABEL org.opencontainers.image.title="Olostep MCP Server"
 LABEL org.opencontainers.image.description="MCP server for web scraping, search, and content extraction powered by Olostep API"
