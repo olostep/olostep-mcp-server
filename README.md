@@ -21,6 +21,15 @@ Olostep also hosts a second MCP server at `https://use.olostep.com/mcp`. You sig
 
 From extracting data from a handful of URLs to crawling hundreds of millions of pages, Olostep gives developers and AI companies reliable, scalable and highly cost-effective access to clean, structured web data.
 
+## What you can do with it
+
+- **Turn a web page into Markdown or JSON** for an LLM, including pages that need JavaScript.
+- **Crawl a documentation site** and use the pages in a RAG pipeline or knowledge base.
+- **List a website's URLs**, including pages that are not in its sitemap.
+- **Scrape a long list of URLs in one job**, such as product pages for price checks. A batch takes up to 100k URLs. New accounts start with 100 URLs per batch; contact info@olostep.com to raise it.
+- **Search the live web** from Claude, ChatGPT, Cursor or any other MCP client.
+- **Get answers with sources**, in the JSON shape you ask for.
+
 ## Features
 
 - Scrape website content in HTML, Markdown, JSON or Plain Text (with optional parsers)
