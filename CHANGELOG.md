@@ -4,6 +4,9 @@ All notable changes to the Olostep MCP Server will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- README and MCP Registry description now lead with what people use the server for: Markdown and JSON, docs crawls, URL lists, batches, search and answers with sources.
+
 ### Fixed
 - `create_crawl` and `batch_scrape_urls` are now `readOnlyHint: false`. Each call starts a job that is kept on the account, and ChatGPT's daily tool scan flagged the read-only hint as not matching that side effect, so it held the updated definitions back. They stay non-destructive and not idempotent.
 

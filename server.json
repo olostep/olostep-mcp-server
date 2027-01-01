@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.olostep/olostep-mcp-server",
   "title": "Olostep MCP Server",
-  "description": "Live web search, scraping and crawling API for AI. Get structured, LLM-ready data from any site.",
+  "description": "Scrape, crawl, map and search the web. Get Markdown or JSON, 100k-URL batches, answers with sources.",
   "websiteUrl": "https://www.olostep.com",
   "repository": {
     "url": "https://github.com/olostep/olostep-mcp-server",
