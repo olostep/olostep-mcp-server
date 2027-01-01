@@ -4,6 +4,9 @@ All notable changes to the Olostep MCP Server will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- `create_crawl` now takes `include_url_patterns` and `exclude_url_patterns` (glob patterns such as `/docs/**`), as the MCP server docs already said it did, and sends them to `/v1/crawls` as `include_urls` and `exclude_urls`, the way `create_map` does. Before, the tool had no such fields, so a crawl could not be scoped to a section of a site.
+
 ### Changed
 - README and MCP Registry description now lead with what people use the server for: Markdown and JSON, docs crawls, URL lists, batches, search and answers with sources.
 
